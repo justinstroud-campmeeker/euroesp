@@ -29,3 +29,7 @@ The pod accepts incoming MIDI via the integrated TRS jack and plays the resultin
 * Button2 - Decrease the amplitude of the selected sound
 
 No sequencer is currently planned, I just wanted a simple-as-hell drum synth.
+
+The appeal of Catboot is simple: it's a no-nonsense, menuless percussive standin. The sine wave off a Daisy sounds great, but that's not why this little guy is useful.Synthesized drums provide a good reference point for any drum implementation. I wanted to emulate a certain kind of kick with this module...I call it a kick with a snap to it. It's meticulously clean, lets us know it's there and means business, and almost sounds pre-mastered.
+
+Secondly, I think fully synthesized drums sound great and they are just begging for some effects.
