@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000">
+  <!-- Title -->
+  <text x="700" y="30" font-size="24" font-weight="bold" text-anchor="middle" fill="#000">Daisy Patch SM TOF Distance to CV - Breadboard Layout</text>
+  <text x="700" y="55" font-size="14" text-anchor="middle" fill="#666">(Much simpler than Daisy Seed - built-in CV/Gate I/O!)</text>
+
+  <!-- Breadboard -->
+  <g id="breadboard">
+    <!-- Main board background -->
+    <rect x="100" y="100" width="1200" height="750" fill="#f5f5dc" rx="10"/>
+
+    <!-- Power rails - top -->
+    <rect x="120" y="120" width="1160" height="30" fill="#e8e8e8"/>
+    <line x1="120" y1="135" x2="1280" y2="135" stroke="#ff0000" stroke-width="4"/>
+    <text x="140" y="140" font-size="14" fill="#ff0000" font-weight="bold">+</text>
+    <line x1="120" y1="145" x2="1280" y2="145" stroke="#0000ff" stroke-width="4"/>
+    <text x="140" y="150" font-size="14" fill="#0000ff" font-weight="bold">-</text>
+
+    <!-- Power rails - bottom -->
+    <rect x="120" y="800" width="1160" height="30" fill="#e8e8e8"/>
+    <line x1="120" y1="815" x2="1280" y2="815" stroke="#ff0000" stroke-width="4"/>
+    <text x="140" y="820" font-size="14" fill="#ff0000" font-weight="bold">+</text>
+    <line x1="120" y1="825" x2="1280" y2="825" stroke="#0000ff" stroke-width="4"/>
+    <text x="140" y="830" font-size="14" fill="#0000ff" font-weight="bold">-</text>
+
+    <!-- Main breadboard area -->
+    <rect x="120" y="160" width="1160" height="310" fill="#fff"/>
+    <rect x="120" y="510" width="1160" height="270" fill="#fff"/>
+
+    <!-- Center channel divider -->
+    <rect x="120" y="470" width="1160" height="40" fill="#ddd"/>
+
+    <!-- Breadboard holes -->
+    <defs>
+      <pattern id="holes_top" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="10" cy="10" r="2" fill="#888"/>
+      </pattern>
+      <pattern id="holes_bottom" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="10" cy="10" r="2" fill="#888"/>
+      </pattern>
+    </defs>
+    <rect x="120" y="160" width="1160" height="310" fill="url(#holes_top)"/>
+    <rect x="120" y="510" width="1160" height="270" fill="url(#holes_bottom)"/>
+  </g>
+
+  <!-- Daisy Patch Submodule -->
+  <g id="patch_sm">
+    <rect x="600" y="200" width="200" height="250" fill="#2c3e50" rx="3"/>
+    <text x="700" y="190" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">Daisy Patch SM</text>
+
+    <!-- PCB details -->
+    <circle cx="700" cy="250" r="15" fill="#34495e"/>
+    <text x="700" y="254" font-size="8" text-anchor="middle" fill="#fff">STM32</text>
+    <rect x="650" y="290" width="100" height="60" fill="#34495e" rx="3"/>
+    <text x="700" y="315" font-size="8" text-anchor="middle" fill="#fff">AK4556</text>
+    <text x="700" y="325" font-size="7" text-anchor="middle" fill="#999">Audio Codec</text>
+
+    <!-- Pin headers (2x12) -->
+    <rect x="595" y="210" width="5" height="230" fill="#333"/>
+    <rect x="800" y="210" width="5" height="230" fill="#333"/>
+
+    <!-- Pin labels (left side) -->
+    <text x="592" y="225" font-size="6" text-anchor="end" fill="#fff">VIN</text>
+    <text x="592" y="240" font-size="6" text-anchor="end" fill="#fff">GND</text>
+    <text x="592" y="255" font-size="6" text-anchor="end" fill="#fff">VINN</text>
+    <text x="592" y="290" font-size="6" text-anchor="end" fill="#fff">B8</text>
+    <text x="592" y="305" font-size="6" text-anchor="end" fill="#fff">B9</text>
+    <text x="592" y="340" font-size="6" text-anchor="end" fill="#fff">B7</text>
+    <text x="592" y="390" font-size="6" text-anchor="end" fill="#fff">AGND</text>
+
+    <!-- Pin labels (right side) -->
+    <text x="808" y="225" font-size="6" fill="#fff">CV1</text>
+    <text x="808" y="240" font-size="6" fill="#fff">CV2</text>
+    <text x="808" y="270" font-size="6" fill="#fff">G_IN1</text>
+    <text x="808" y="310" font-size="6" fill="#fff">B5</text>
+    <text x="808" y="355" font-size="6" fill="#fff">AU_L</text>
+    <text x="808" y="370" font-size="6" fill="#fff">AU_R</text>
+    <text x="808" y="405" font-size="6" fill="#fff">3V3A</text>
+  </g>
+
+  <!-- VL53L1X TOF Sensor Module -->
+  <g id="tof_sensor">
+    <rect x="400" y="240" width="80" height="100" fill="#2a9d8f" rx="2"/>
+    <text x="440" y="235" font-size="10" font-weight="bold" text-anchor="middle" fill="#000">VL53L1X</text>
+    <text x="440" y="260" font-size="8" text-anchor="middle" fill="#fff">TOF Sensor</text>
+
+    <!-- Sensor chip -->
+    <rect x="420" y="270" width="40" height="40" fill="#000"/>
+
+    <!-- Pin headers -->
+    <rect x="405" y="320" width="70" height="10" fill="#333"/>
+    <text x="410" y="337" font-size="6" fill="#000">VIN</text>
+    <text x="430" y="337" font-size="6" fill="#000">GND</text>
+    <text x="450" y="337" font-size="6" fill="#000">SCL</text>
+    <text x="467" y="337" font-size="6" fill="#000">SDA</text>
+  </g>
+
+  <!-- NeoPixel LED -->
+  <g id="neopixel">
+    <rect x="950" y="250" width="40" height="40" fill="#fff" stroke="#000"/>
+    <circle cx="970" cy="270" r="15" fill="#ffeb3b"/>
+    <text x="970" y="305" font-size="8" text-anchor="middle" fill="#000">NeoPixel</text>
+    <!-- Pins -->
+    <line x1="955" y1="290" x2="955" y2="310" stroke="#888" stroke-width="2"/>
+    <line x1="970" y1="290" x2="970" y2="310" stroke="#888" stroke-width="2"/>
+    <line x1="985" y1="290" x2="985" y2="310" stroke="#888" stroke-width="2"/>
+    <text x="955" y="325" font-size="6" text-anchor="middle" fill="#000">VCC</text>
+    <text x="970" y="325" font-size="6" text-anchor="middle" fill="#000">DIN</text>
+    <text x="985" y="325" font-size="6" text-anchor="middle" fill="#000">GND</text>
+  </g>
+
+  <!-- Resistors (I2C pull-ups only!) -->
+  <!-- R1: 4.7kΩ I2C pullup -->
+  <g id="r1">
+    <rect x="350" y="180" width="12" height="40" fill="#e6d5b8" rx="2"/>
+    <line x1="356" y1="175" x2="356" y2="180" stroke="#888" stroke-width="2"/>
+    <line x1="356" y1="220" x2="356" y2="225" stroke="#888" stroke-width="2"/>
+    <rect x="350" y="185" width="12" height="3" fill="#ffff00"/>
+    <rect x="350" y="192" width="12" height="3" fill="#9400d3"/>
+    <rect x="350" y="199" width="12" height="3" fill="#ff0000"/>
+    <rect x="350" y="206" width="12" height="3" fill="#ffd700"/>
+    <text x="345" y="205" font-size="7" text-anchor="end" fill="#000">R1</text>
+    <text x="345" y="213" font-size="6" text-anchor="end" fill="#000">4.7kΩ</text>
+  </g>
+
+  <!-- R2: 4.7kΩ I2C pullup -->
+  <g id="r2">
+    <rect x="380" y="180" width="12" height="40" fill="#e6d5b8" rx="2"/>
+    <line x1="386" y1="175" x2="386" y2="180" stroke="#888" stroke-width="2"/>
+    <line x1="386" y1="220" x2="386" y2="225" stroke="#888" stroke-width="2"/>
+    <rect x="380" y="185" width="12" height="3" fill="#ffff00"/>
+    <rect x="380" y="192" width="12" height="3" fill="#9400d3"/>
+    <rect x="380" y="199" width="12" height="3" fill="#ff0000"/>
+    <rect x="380" y="206" width="12" height="3" fill="#ffd700"/>
+    <text x="395" y="205" font-size="7" fill="#000">R2</text>
+    <text x="395" y="213" font-size="6" fill="#000">4.7kΩ</text>
+  </g>
+
+  <!-- Capacitor -->
+  <!-- C1: 100nF for NeoPixel -->
+  <g id="c1">
+    <circle cx="1010" cy="360" r="12" fill="#d4a574"/>
+    <line x1="1010" y1="348" x2="1010" y2="340" stroke="#888" stroke-width="2"/>
+    <line x1="1010" y1="372" x2="1010" y2="380" stroke="#888" stroke-width="2"/>
+    <text x="1010" y="400" font-size="7" text-anchor="middle" fill="#000">C1</text>
+    <text x="1010" y="408" font-size="6" text-anchor="middle" fill="#000">100nF</text>
+  </g>
+
+  <!-- 3.5mm Jacks -->
+  <!-- J2: CV Output -->
+  <g id="j2_cv">
+    <circle cx="1100" y="550" r="25" fill="#333"/>
+    <circle cx="1100" cy="550" r="20" fill="#000"/>
+    <circle cx="1100" cy="550" r="8" fill="#333"/>
+    <text x="1100" y="595" font-size="10" text-anchor="middle" fill="#000">J2: CV Out</text>
+  </g>
+
+  <!-- J3: Gate Input -->
+  <g id="j3_gate">
+    <circle cx="1100" cy="680" r="25" fill="#333"/>
+    <circle cx="1100" cy="680" r="20" fill="#000"/>
+    <circle cx="1100" cy="680" r="8" fill="#333"/>
+    <text x="1100" y="725" font-size="10" text-anchor="middle" fill="#000">J3: Gate In</text>
+  </g>
+
+  <!-- Eurorack Power Connector -->
+  <g id="j1_power">
+    <rect x="200" y="650" width="80" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+    <text x="240" y="670" font-size="10" text-anchor="middle" fill="#000">J1: Eurorack</text>
+    <text x="240" y="682" font-size="9" text-anchor="middle" fill="#000">10-pin Power</text>
+    <!-- Pin indicators -->
+    <circle cx="215" cy="695" r="3" fill="#ff0000"/>
+    <circle cx="230" cy="695" r="3" fill="#000"/>
+    <circle cx="245" cy="695" r="3" fill="#0066ff"/>
+  </g>
+
+  <!-- Wiring connections -->
+  <!-- Power: +12V from J1 to Patch SM VIN -->
+  <path d="M 245 695 L 245 710 L 550 710 L 550 220 L 595 220" stroke="#0066ff" stroke-width="2.5" fill="none"/>
+
+  <!-- Power: -12V from J1 to Patch SM VINN -->
+  <path d="M 215 695 L 215 720 L 530 720 L 530 250 L 595 250" stroke="#ff0000" stroke-width="2.5" fill="none"/>
+
+  <!-- GND from J1 to Patch SM -->
+  <path d="M 230 695 L 230 730 L 140 730 L 140 825" stroke="#000" stroke-width="2.5" fill="none"/>
+  <path d="M 500 730 L 500 235 L 595 235" stroke="#000" stroke-width="2.5" fill="none"/>
+
+  <!-- 3V3A from Patch SM to sensor and NeoPixel -->
+  <path d="M 805 405 L 850 405 L 850 175 L 356 175" stroke="#9c27b0" stroke-width="2" fill="none"/>
+  <path d="M 410 330 L 410 340 L 410 405 L 850 405" stroke="#9c27b0" stroke-width="2" fill="none"/>
+  <path d="M 850 405 L 955 405 L 955 310" stroke="#9c27b0" stroke-width="2" fill="none"/>
+  <path d="M 386 175 L 386 175" stroke="#9c27b0" stroke-width="2" fill="none"/>
+
+  <!-- I2C: SCL from Patch SM B8 to sensor -->
+  <path d="M 595 290 L 500 290 L 500 340 L 450 340" stroke="#ffeb3b" stroke-width="2" fill="none"/>
+  <path d="M 356 225 L 356 290" stroke="#ffeb3b" stroke-width="2" fill="none"/>
+
+  <!-- I2C: SDA from Patch SM B9 to sensor -->
+  <path d="M 595 305 L 520 305 L 520 340 L 467 340" stroke="#2196f3" stroke-width="2" fill="none"/>
+  <path d="M 386 225 L 386 305" stroke="#2196f3" stroke-width="2" fill="none"/>
+
+  <!-- Sensor GND -->
+  <path d="M 430 330 L 430 730" stroke="#000" stroke-width="2" fill="none"/>
+
+  <!-- CV Output: Patch SM CV1 to jack -->
+  <path d="M 805 220 L 1050 220 L 1050 550 L 1075 550" stroke="#00ff00" stroke-width="2.5" fill="none"/>
+
+  <!-- CV Jack sleeve to GND -->
+  <path d="M 1100 575 L 1100 730" stroke="#000" stroke-width="2.5" fill="none"/>
+
+  <!-- Gate Input: Patch SM GATE_IN_1 to jack -->
+  <path d="M 805 270 L 1040 270 L 1040 680 L 1075 680" stroke="#ff6600" stroke-width="2.5" fill="none"/>
+
+  <!-- Gate Jack sleeve to GND -->
+  <path d="M 1100 705 L 1100 730" stroke="#000" stroke-width="2.5" fill="none"/>
+
+  <!-- NeoPixel: Data from Patch SM B5 -->
+  <path d="M 805 310 L 900 310 L 900 270 L 970 270 L 970 310" stroke="#e91e63" stroke-width="2" fill="none"/>
+
+  <!-- NeoPixel: VCC (already connected above) -->
+  <!-- NeoPixel: GND -->
+  <path d="M 985 310 L 985 730" stroke="#000" stroke-width="2" fill="none"/>
+
+  <!-- C1 decoupling across NeoPixel power -->
+  <path d="M 1010 340 L 1010 330 L 955 330 L 955 405" stroke="#8b4513" stroke-width="2" fill="none"/>
+  <path d="M 1010 380 L 1010 730" stroke="#8b4513" stroke-width="2" fill="none"/>
+
+  <!-- Patch SM AGND -->
+  <path d="M 595 390 L 500 390 L 500 730" stroke="#000" stroke-width="2" fill="none"/>
+
+  <!-- Legend -->
+  <g id="legend">
+    <text x="50" y="900" font-size="12" font-weight="bold" fill="#000">Wire Color Key:</text>
+    <line x1="50" y1="910" x2="90" y2="910" stroke="#0066ff" stroke-width="3"/>
+    <text x="95" y="913" font-size="10" fill="#000">+12V</text>
+    <line x1="150" y1="910" x2="190" y2="910" stroke="#ff0000" stroke-width="3"/>
+    <text x="195" y="913" font-size="10" fill="#000">-12V</text>
+    <line x1="250" y1="910" x2="290" y2="910" stroke="#9c27b0" stroke-width="3"/>
+    <text x="295" y="913" font-size="10" fill="#000">3.3V</text>
+    <line x1="350" y1="910" x2="390" y2="910" stroke="#000" stroke-width="3"/>
+    <text x="395" y="913" font-size="10" fill="#000">GND</text>
+    <line x1="440" y1="910" x2="480" y2="910" stroke="#ffeb3b" stroke-width="3"/>
+    <text x="485" y="913" font-size="10" fill="#000">I2C SCL</text>
+    <line x1="560" y1="910" x2="600" y2="910" stroke="#2196f3" stroke-width="3"/>
+    <text x="605" y="913" font-size="10" fill="#000">I2C SDA</text>
+    <line x1="680" y1="910" x2="720" y2="910" stroke="#00ff00" stroke-width="3"/>
+    <text x="725" y="913" font-size="10" fill="#000">CV Out</text>
+    <line x1="790" y1="910" x2="830" y2="910" stroke="#ff6600" stroke-width="3"/>
+    <text x="835" y="913" font-size="10" fill="#000">Gate In</text>
+  </g>
+
+  <!-- Callout box highlighting simplicity -->
+  <g id="callout">
+    <rect x="150" y="400" width="350" height="120" fill="#c8e6c9" stroke="#4caf50" stroke-width="3" rx="10"/>
+    <text x="325" y="430" font-size="14" font-weight="bold" text-anchor="middle" fill="#000">✓ Much Simpler Design!</text>
+    <text x="160" y="455" font-size="11" fill="#333">• No LM7805 regulator needed</text>
+    <text x="160" y="475" font-size="11" fill="#333">• No TL072 op-amp needed</text>
+    <text x="160" y="495" font-size="11" fill="#333">• No gate voltage divider needed</text>
+    <text x="160" y="515" font-size="11" fill="#333">• Only ~10 components total!</text>
+  </g>
+
+  <!-- Notes -->
+  <text x="50" y="950" font-size="9" fill="#666">Patch Submodule has built-in power regulation, CV outputs, and gate inputs. No external op-amps required!</text>
+  <text x="50" y="965" font-size="9" fill="#666">I2C pull-up resistors (R1, R2) connect to 3V3A. All power comes directly from Eurorack ±12V.</text>
+</svg>

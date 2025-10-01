@@ -1,0 +1,462 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1600" width="2000" height="1600">
+  <!-- Title Block -->
+  <rect x="50" y="50" width="1900" height="100" fill="#FFF" stroke="#000" stroke-width="3"/>
+  <text x="1000" y="90" font-family="Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#000">
+    ESP32-S3 TOF DISTANCE TO CV MODULE
+  </text>
+  <text x="1000" y="125" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#000">
+    VL53L1X Time-of-Flight Sensor with Gate Input, CV Output, and NeoPixel Indicator (STEMMA QT I2C)
+  </text>
+
+  <!-- Sheet info -->
+  <text x="70" y="130" font-family="Arial, sans-serif" font-size="11" fill="#000">Sheet: 1/1</text>
+  <text x="1920" y="130" font-family="Arial, sans-serif" font-size="11" text-anchor="end" fill="#000">Rev: 1.0</text>
+  <text x="1920" y="100" font-family="Arial, sans-serif" font-size="11" text-anchor="end" fill="#000">Date: 2024</text>
+
+  <!-- Main drawing area -->
+  <rect x="50" y="170" width="1900" height="1380" fill="#FFF" stroke="#000" stroke-width="3"/>
+
+  <!-- POWER SUPPLY SECTION -->
+  <text x="80" y="210" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#000">POWER SUPPLY</text>
+  <rect x="70" y="220" width="600" height="350" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- J1 - Eurorack Power -->
+  <text x="100" y="260" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">J1 - Eurorack Power (10-pin IDC)</text>
+
+  <!-- Connector pins -->
+  <line x1="150" y1="290" x2="180" y2="290" stroke="#000" stroke-width="2"/>
+  <circle cx="180" cy="290" r="5" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <text x="195" y="295" font-family="Arial, sans-serif" font-size="11" fill="#000">+12V</text>
+
+  <line x1="150" y1="330" x2="180" y2="330" stroke="#000" stroke-width="2"/>
+  <circle cx="180" cy="330" r="5" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <text x="195" y="335" font-family="Arial, sans-serif" font-size="11" fill="#000">-12V</text>
+
+  <line x1="150" y1="370" x2="180" y2="370" stroke="#000" stroke-width="2"/>
+  <circle cx="180" cy="370" r="5" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <text x="195" y="375" font-family="Arial, sans-serif" font-size="11" fill="#000">GND</text>
+
+  <!-- Power rails -->
+  <line x1="180" y1="290" x2="600" y2="290" stroke="#E74C3C" stroke-width="3"/>
+  <text x="350" y="285" font-family="Arial, sans-serif" font-size="12" fill="#E74C3C" font-weight="bold">+12V</text>
+
+  <line x1="180" y1="330" x2="600" y2="330" stroke="#3498DB" stroke-width="3"/>
+  <text x="350" y="325" font-family="Arial, sans-serif" font-size="12" fill="#3498DB" font-weight="bold">-12V</text>
+
+  <line x1="180" y1="370" x2="600" y2="370" stroke="#000" stroke-width="3"/>
+  <text x="350" y="365" font-family="Arial, sans-serif" font-size="12" fill="#000" font-weight="bold">GND</text>
+
+  <!-- U1 - LM7805 -->
+  <text x="280" y="440" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">U1 - LM7805</text>
+  <rect x="280" y="450" width="120" height="90" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <text x="340" y="495" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#000">LM7805</text>
+  <text x="340" y="515" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#666">+5V Regulator</text>
+
+  <!-- LM7805 pins -->
+  <text x="275" y="475" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#000">IN</text>
+  <line x1="280" y1="470" x2="250" y2="470" stroke="#000" stroke-width="2"/>
+
+  <text x="405" y="475" font-family="Arial, sans-serif" font-size="10" text-anchor="start" fill="#000">OUT</text>
+  <line x1="400" y1="470" x2="430" y2="470" stroke="#000" stroke-width="2"/>
+
+  <text x="340" y="545" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#000">GND</text>
+  <line x1="340" y1="540" x2="340" y2="560" stroke="#000" stroke-width="2"/>
+
+  <!-- Connect +12V to LM7805 input -->
+  <line x1="230" y1="290" x2="230" y2="470" stroke="#E74C3C" stroke-width="2"/>
+  <line x1="230" y1="470" x2="250" y2="470" stroke="#E74C3C" stroke-width="2"/>
+  <circle cx="230" cy="290" r="3" fill="#E74C3C"/>
+
+  <!-- LM7805 output to +5V rail -->
+  <line x1="430" y1="470" x2="460" y2="470" stroke="#F39C12" stroke-width="2"/>
+  <line x1="460" y1="470" x2="460" y2="410" stroke="#F39C12" stroke-width="2"/>
+  <line x1="460" y1="410" x2="600" y2="410" stroke="#F39C12" stroke-width="3"/>
+  <text x="520" y="405" font-family="Arial, sans-serif" font-size="12" fill="#F39C12" font-weight="bold">+5V</text>
+
+  <!-- C1 - Input cap 100µF -->
+  <text x="215" y="425" font-family="Arial, sans-serif" font-size="10" fill="#000">C1</text>
+  <text x="200" y="440" font-family="Arial, sans-serif" font-size="9" fill="#000">100µF</text>
+  <line x1="230" y1="470" x2="230" y2="490" stroke="#000" stroke-width="2"/>
+  <circle cx="230" cy="470" r="3" fill="#000"/>
+  <line x1="225" y1="490" x2="235" y2="490" stroke="#000" stroke-width="2"/>
+  <line x1="225" y1="495" x2="235" y2="495" stroke="#000" stroke-width="3"/>
+  <text x="228" y="508" font-family="Arial, sans-serif" font-size="11" fill="#000">+</text>
+  <line x1="230" y1="495" x2="230" y2="510" stroke="#000" stroke-width="2"/>
+  <line x1="230" y1="510" x2="230" y2="525" stroke="#000" stroke-width="2"/>
+
+  <!-- C2 - Output cap 100µF -->
+  <text x="445" y="425" font-family="Arial, sans-serif" font-size="10" fill="#000">C2</text>
+  <text x="430" y="440" font-family="Arial, sans-serif" font-size="9" fill="#000">100µF</text>
+  <line x1="460" y1="470" x2="460" y2="490" stroke="#000" stroke-width="2"/>
+  <circle cx="460" cy="470" r="3" fill="#000"/>
+  <line x1="455" y1="490" x2="465" y2="490" stroke="#000" stroke-width="2"/>
+  <line x1="455" y1="495" x2="465" y2="495" stroke="#000" stroke-width="3"/>
+  <text x="458" y="508" font-family="Arial, sans-serif" font-size="11" fill="#000">+</text>
+  <line x1="460" y1="495" x2="460" y2="510" stroke="#000" stroke-width="2"/>
+  <line x1="460" y1="510" x2="460" y2="525" stroke="#000" stroke-width="2"/>
+
+  <!-- Ground connections -->
+  <line x1="230" y1="525" x2="340" y2="525" stroke="#000" stroke-width="2"/>
+  <line x1="340" y1="525" x2="460" y2="525" stroke="#000" stroke-width="2"/>
+  <line x1="340" y1="560" x2="340" y2="525" stroke="#000" stroke-width="2"/>
+  <circle cx="340" cy="525" r="3" fill="#000"/>
+  <line x1="340" y1="525" x2="340" y2="550" stroke="#000" stroke-width="2"/>
+  <line x1="335" y1="550" x2="345" y2="550" stroke="#000" stroke-width="2"/>
+  <line x1="337" y1="553" x2="343" y2="553" stroke="#000" stroke-width="2"/>
+  <line x1="339" y1="556" x2="341" y2="556" stroke="#000" stroke-width="2"/>
+
+  <!-- Connect GND rail -->
+  <line x1="340" y1="525" x2="340" y2="370" stroke="#000" stroke-width="2"/>
+  <circle cx="340" cy="370" r="3" fill="#000"/>
+
+  <!-- VL53L1X SENSOR SECTION -->
+  <text x="750" y="210" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#000">TOF SENSOR (STEMMA QT)</text>
+  <rect x="740" y="220" width="500" height="350" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- U2 - VL53L1X -->
+  <text x="800" y="270" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">U2 - VL53L1X TOF Sensor Breakout</text>
+  <rect x="800" y="280" width="180" height="160" fill="#16A085" stroke="#138D75" stroke-width="3" rx="5"/>
+  <text x="890" y="320" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#FFF">VL53L1X</text>
+  <text x="890" y="340" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ECF0F1">Time-of-Flight</text>
+  <text x="890" y="360" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#ECF0F1">0-4000mm Range</text>
+
+  <!-- Sensor lens -->
+  <circle cx="890" cy="400" r="25" fill="#1A1A1A" stroke="#000" stroke-width="2"/>
+  <circle cx="890" cy="400" r="18" fill="#3498DB" opacity="0.6"/>
+
+  <!-- Sensor pins -->
+  <line x1="800" y1="300" x2="770" y2="300" stroke="#000" stroke-width="2"/>
+  <text x="765" y="305" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#000">VIN</text>
+
+  <line x1="800" y1="330" x2="770" y2="330" stroke="#000" stroke-width="2"/>
+  <text x="765" y="335" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#000">GND</text>
+
+  <line x1="800" y1="360" x2="770" y2="360" stroke="#000" stroke-width="2"/>
+  <text x="765" y="365" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#000">SDA</text>
+
+  <line x1="800" y1="390" x2="770" y2="390" stroke="#000" stroke-width="2"/>
+  <text x="765" y="395" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#000">SCL</text>
+
+  <!-- STEMMA QT connector representation -->
+  <rect x="920" y="290" width="40" height="30" fill="#FFF" stroke="#000" stroke-width="2" rx="3"/>
+  <text x="940" y="310" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#000">STEMMA</text>
+  <text x="940" y="318" font-family="Arial, sans-serif" font-size="7" text-anchor="middle" fill="#000">QT/Qwiic</text>
+
+  <!-- STEMMA QT cable indication -->
+  <path d="M 960 305 Q 1040 305, 1040 360" stroke="#000" stroke-width="3" stroke-dasharray="5,5" fill="none"/>
+  <text x="1000" y="330" font-family="Arial, sans-serif" font-size="9" fill="#666">4-wire I2C cable</text>
+
+  <!-- Power to sensor -->
+  <line x1="730" y1="300" x2="770" y2="300" stroke="#F39C12" stroke-width="2"/>
+  <line x1="730" y1="300" x2="730" y2="410" stroke="#F39C12" stroke-width="2"/>
+  <circle cx="730" cy="410" r="3" fill="#F39C12"/>
+
+  <!-- Ground -->
+  <line x1="770" y1="330" x2="750" y2="330" stroke="#000" stroke-width="2"/>
+  <line x1="750" y1="330" x2="750" y2="360" stroke="#000" stroke-width="2"/>
+  <line x1="745" y1="360" x2="755" y2="360" stroke="#000" stroke-width="2"/>
+  <line x1="747" y1="363" x2="753" y2="363" stroke="#000" stroke-width="2"/>
+  <line x1="749" y1="366" x2="751" y2="366" stroke="#000" stroke-width="2"/>
+
+  <!-- I2C to ESP32 -->
+  <line x1="770" y1="360" x2="700" y2="360" stroke="#4ECDC4" stroke-width="2"/>
+  <text x="720" y="355" font-family="Arial, sans-serif" font-size="9" fill="#4ECDC4">To ESP32 SDA</text>
+
+  <line x1="770" y1="390" x2="700" y2="390" stroke="#FFD93D" stroke-width="2"/>
+  <text x="720" y="385" font-family="Arial, sans-serif" font-size="9" fill="#FFD93D">To ESP32 SCL</text>
+
+  <!-- Note about STEMMA QT -->
+  <text x="800" y="490" font-family="Arial, sans-serif" font-size="10" fill="#000">Note: STEMMA QT uses JST SH 4-pin connector</text>
+  <text x="800" y="510" font-family="Arial, sans-serif" font-size="10" fill="#000">Compatible with Qwiic. Cable includes power and I2C.</text>
+  <text x="800" y="530" font-family="Arial, sans-serif" font-size="10" fill="#000">Pinout: Black=GND, Red=3.3V, Blue=SDA, Yellow=SCL</text>
+
+  <!-- CV OUTPUT SECTION -->
+  <text x="80" y="640" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#000">CV OUTPUT</text>
+  <rect x="70" y="650" width="800" height="400" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- ESP32 DAC connection point -->
+  <text x="100" y="690" font-family="Arial, sans-serif" font-size="11" fill="#000">From ESP32 GPIO17 (DAC1)</text>
+  <line x1="100" y1="700" x2="140" y2="700" stroke="#000" stroke-width="2"/>
+  <circle cx="140" cy="700" r="4" fill="#000"/>
+
+  <!-- R3 - Input resistor 10k -->
+  <text x="160" y="685" font-family="Arial, sans-serif" font-size="10" fill="#000">R3 10kΩ</text>
+  <line x1="140" y1="700" x2="175" y2="700" stroke="#000" stroke-width="2"/>
+  <rect x="175" y="695" width="50" height="10" fill="#FFF" stroke="#000" stroke-width="1.5"/>
+  <line x1="225" y1="700" x2="260" y2="700" stroke="#000" stroke-width="2"/>
+
+  <!-- U3A - TL072 CV Output Amplifier -->
+  <text x="280" y="660" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">U3A - TL072</text>
+
+  <!-- Op-amp triangle -->
+  <path d="M 280 670 L 280 810 L 410 740 Z" fill="none" stroke="#000" stroke-width="3"/>
+  <text x="315" y="710" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#000">−</text>
+  <text x="315" y="775" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#000">+</text>
+
+  <!-- Inverting input -->
+  <line x1="260" y1="700" x2="280" y2="700" stroke="#000" stroke-width="2"/>
+
+  <!-- R4 - Feedback resistor 10k -->
+  <text x="320" y="640" font-family="Arial, sans-serif" font-size="10" fill="#000">R4 10kΩ</text>
+  <line x1="260" y1="660" x2="295" y2="660" stroke="#000" stroke-width="2"/>
+  <rect x="295" y="655" width="50" height="10" fill="#FFF" stroke="#000" stroke-width="1.5"/>
+  <line x1="345" y1="660" x2="380" y2="660" stroke="#000" stroke-width="2"/>
+  <line x1="260" y1="660" x2="260" y2="700" stroke="#000" stroke-width="2"/>
+  <line x1="380" y1="660" x2="440" y2="660" stroke="#000" stroke-width="2"/>
+  <line x1="440" y1="660" x2="440" y2="740" stroke="#000" stroke-width="2"/>
+  <circle cx="260" cy="700" r="3" fill="#000"/>
+  <circle cx="440" cy="740" r="3" fill="#000"/>
+
+  <!-- Non-inverting input voltage divider -->
+  <line x1="280" y1="760" x2="260" y2="760" stroke="#000" stroke-width="2"/>
+
+  <!-- R5 and R6 for offset -->
+  <text x="240" y="795" font-family="Arial, sans-serif" font-size="10" fill="#000">R5</text>
+  <text x="230" y="808" font-family="Arial, sans-serif" font-size="9" fill="#000">10kΩ</text>
+  <line x1="260" y1="760" x2="260" y2="795" stroke="#000" stroke-width="2"/>
+  <rect x="255" y="795" width="10" height="50" fill="#FFF" stroke="#000" stroke-width="1.5"/>
+  <line x1="260" y1="845" x2="260" y2="880" stroke="#000" stroke-width="2"/>
+
+  <text x="240" y="890" font-family="Arial, sans-serif" font-size="10" fill="#000">R6</text>
+  <text x="230" y="903" font-family="Arial, sans-serif" font-size="9" fill="#000">10kΩ</text>
+  <rect x="255" y="880" width="10" height="50" fill="#FFF" stroke="#000" stroke-width="1.5"/>
+  <line x1="260" y1="930" x2="260" y2="960" stroke="#000" stroke-width="2"/>
+
+  <!-- +5V to R5 -->
+  <line x1="260" y1="795" x2="260" y2="775" stroke="#F39C12" stroke-width="2"/>
+  <circle cx="260" cy="775" r="3" fill="#F39C12"/>
+  <text x="270" y="778" font-family="Arial, sans-serif" font-size="10" fill="#F39C12">+5V</text>
+
+  <!-- R6 to GND -->
+  <line x1="255" y1="960" x2="265" y2="960" stroke="#000" stroke-width="2"/>
+  <line x1="257" y1="963" x2="263" y2="963" stroke="#000" stroke-width="2"/>
+  <line x1="259" y1="966" x2="261" y2="966" stroke="#000" stroke-width="2"/>
+
+  <!-- Op-amp output -->
+  <line x1="410" y1="740" x2="440" y2="740" stroke="#000" stroke-width="2"/>
+  <line x1="440" y1="740" x2="480" y2="740" stroke="#000" stroke-width="2"/>
+
+  <!-- Op-amp power pins -->
+  <line x1="345" y1="675" x2="345" y2="660" stroke="#E74C3C" stroke-width="2"/>
+  <circle cx="345" cy="660" r="3" fill="#E74C3C"/>
+  <text x="355" y="663" font-family="Arial, sans-serif" font-size="9" fill="#E74C3C">+12V</text>
+
+  <line x1="345" y1="805" x2="345" y2="820" stroke="#3498DB" stroke-width="2"/>
+  <circle cx="345" cy="820" r="3" fill="#3498DB"/>
+  <text x="355" y="823" font-family="Arial, sans-serif" font-size="9" fill="#3498DB">-12V</text>
+
+  <!-- J2 - CV Output Jack -->
+  <text x="510" y="730" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">J2</text>
+  <circle cx="550" cy="740" r="20" fill="#34495E" stroke="#2C3E50" stroke-width="3"/>
+  <circle cx="550" cy="740" r="8" fill="#E67E22"/>
+  <line x1="535" y1="740" x2="480" y2="740" stroke="#000" stroke-width="3"/>
+  <text x="590" y="745" font-family="Arial, sans-serif" font-size="12" fill="#000">CV Out (±10V)</text>
+
+  <!-- Jack sleeve to GND -->
+  <line x1="550" y1="760" x2="550" y2="790" stroke="#000" stroke-width="2"/>
+  <line x1="545" y1="790" x2="555" y2="790" stroke="#000" stroke-width="2"/>
+  <line x1="547" y1="793" x2="553" y2="793" stroke="#000" stroke-width="2"/>
+  <line x1="549" y1="796" x2="551" y2="796" stroke="#000" stroke-width="2"/>
+  <text x="560" y="785" font-family="Arial, sans-serif" font-size="10" fill="#000">Sleeve (GND)</text>
+
+  <!-- GATE INPUT SECTION -->
+  <text x="950" y="640" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#000">GATE INPUT</text>
+  <rect x="940" y="650" width="550" height="400" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- J3 - Gate Input Jack -->
+  <text x="980" y="700" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">J3</text>
+  <circle cx="1020" cy="710" r="20" fill="#34495E" stroke="#2C3E50" stroke-width="3"/>
+  <circle cx="1020" cy="710" r="8" fill="#9B59B6"/>
+  <line x1="1040" y1="710" x2="1080" y2="710" stroke="#000" stroke-width="3"/>
+  <text x="980" y="730" font-family="Arial, sans-serif" font-size="12" fill="#000">Gate In (5V)</text>
+
+  <!-- Jack sleeve to GND -->
+  <line x1="1020" y1="730" x2="1020" y2="760" stroke="#000" stroke-width="2"/>
+  <line x1="1015" y1="760" x2="1025" y2="760" stroke="#000" stroke-width="2"/>
+  <line x1="1017" y1="763" x2="1023" y2="763" stroke="#000" stroke-width="2"/>
+  <line x1="1019" y1="766" x2="1021" y2="766" stroke="#000" stroke-width="2"/>
+
+  <!-- R7, R8 - Voltage divider 10k each -->
+  <text x="1095" y="695" font-family="Arial, sans-serif" font-size="10" fill="#000">R7 10kΩ</text>
+  <line x1="1080" y1="710" x2="1115" y2="710" stroke="#000" stroke-width="2"/>
+  <rect x="1115" y="705" width="50" height="10" fill="#FFF" stroke="#000" stroke-width="1.5"/>
+  <line x1="1165" y1="710" x2="1200" y2="710" stroke="#000" stroke-width="2"/>
+
+  <text x="1215" y="695" font-family="Arial, sans-serif" font-size="10" fill="#000">R8 10kΩ</text>
+  <line x1="1200" y1="710" x2="1235" y2="710" stroke="#000" stroke-width="2"/>
+  <rect x="1235" y="705" width="50" height="10" fill="#FFF" stroke="#000" stroke-width="1.5"/>
+  <line x1="1285" y1="710" x2="1320" y2="710" stroke="#000" stroke-width="2"/>
+
+  <!-- R8 to GND -->
+  <line x1="1320" y1="710" x2="1320" y2="740" stroke="#000" stroke-width="2"/>
+  <line x1="1315" y1="740" x2="1325" y2="740" stroke="#000" stroke-width="2"/>
+  <line x1="1317" y1="743" x2="1323" y2="743" stroke="#000" stroke-width="2"/>
+  <line x1="1319" y1="746" x2="1321" y2="746" stroke="#000" stroke-width="2"/>
+
+  <!-- R9 - Series protection 1k -->
+  <text x="1215" y="750" font-family="Arial, sans-serif" font-size="10" fill="#000">R9 1kΩ</text>
+  <circle cx="1200" cy="710" r="3" fill="#000"/>
+  <line x1="1200" y1="710" x2="1200" y2="760" stroke="#000" stroke-width="2"/>
+  <rect x="1195" y="760" width="10" height="50" fill="#FFF" stroke="#000" stroke-width="1.5"/>
+  <line x1="1200" y1="810" x2="1200" y2="850" stroke="#000" stroke-width="2"/>
+
+  <!-- D1 - 3.3V Zener (optional) -->
+  <text x="1215" y="840" font-family="Arial, sans-serif" font-size="10" fill="#000">D1 3.3V Zener (optional)</text>
+  <circle cx="1200" cy="850" r="3" fill="#000"/>
+  <line x1="1200" y1="850" x2="1200" y2="870" stroke="#000" stroke-width="2"/>
+  <polygon points="1195,870 1205,870 1200,880" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <line x1="1194" y1="880" x2="1206" y2="880" stroke="#000" stroke-width="2"/>
+  <line x1="1200" y1="880" x2="1200" y2="895" stroke="#000" stroke-width="2"/>
+  <line x1="1195" y1="895" x2="1205" y2="895" stroke="#000" stroke-width="2"/>
+  <line x1="1197" y1="898" x2="1203" y2="898" stroke="#000" stroke-width="2"/>
+  <line x1="1199" y1="901" x2="1201" y2="901" stroke="#000" stroke-width="2"/>
+
+  <!-- To ESP32 -->
+  <line x1="1200" y1="850" x2="1380" y2="850" stroke="#000" stroke-width="2"/>
+  <text x="1390" y="855" font-family="Arial, sans-serif" font-size="11" fill="#000">To ESP32 GPIO15</text>
+
+  <!-- NEOPIXEL SECTION -->
+  <text x="1550" y="210" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#000">NEOPIXEL INDICATOR</text>
+  <rect x="1540" y="220" width="380" height="350" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- LED1 - WS2812B NeoPixel -->
+  <text x="1600" y="270" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">LED1 - WS2812B NeoPixel</text>
+
+  <!-- NeoPixel representation -->
+  <rect x="1650" y="290" width="120" height="120" fill="#1A1A1A" stroke="#000" stroke-width="3" rx="5"/>
+  <circle cx="1710" cy="350" r="40" fill="url(#ledGrad)"/>
+  <text x="1710" y="360" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#333">RGB</text>
+  <text x="1710" y="375" font-family="Arial, sans-serif" font-size="9" text-anchor="middle" fill="#666">WS2812B</text>
+
+  <!-- Gradient for LED -->
+  <defs>
+    <radialGradient id="ledGrad">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+
+  <!-- NeoPixel pins -->
+  <line x1="1650" y1="310" x2="1620" y2="310" stroke="#000" stroke-width="2"/>
+  <text x="1615" y="315" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#000">VCC</text>
+
+  <line x1="1650" y1="350" x2="1620" y2="350" stroke="#000" stroke-width="2"/>
+  <text x="1615" y="355" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#000">DIN</text>
+
+  <line x1="1650" y1="390" x2="1620" y2="390" stroke="#000" stroke-width="2"/>
+  <text x="1615" y="395" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#000">GND</text>
+
+  <!-- Power to NeoPixel -->
+  <line x1="1590" y1="310" x2="1620" y2="310" stroke="#F39C12" stroke-width="2"/>
+  <circle cx="1590" cy="310" r="3" fill="#F39C12"/>
+  <text x="1575" y="313" font-family="Arial, sans-serif" font-size="10" text-anchor="end" fill="#F39C12">+5V</text>
+
+  <!-- Ground -->
+  <line x1="1620" y1="390" x2="1600" y2="390" stroke="#000" stroke-width="2"/>
+  <line x1="1600" y1="390" x2="1600" y2="420" stroke="#000" stroke-width="2"/>
+  <line x1="1595" y1="420" x2="1605" y2="420" stroke="#000" stroke-width="2"/>
+  <line x1="1597" y1="423" x2="1603" y2="423" stroke="#000" stroke-width="2"/>
+  <line x1="1599" y1="426" x2="1601" y2="426" stroke="#000" stroke-width="2"/>
+
+  <!-- Data from ESP32 -->
+  <line x1="1550" y1="350" x2="1620" y2="350" stroke="#9B59B6" stroke-width="2"/>
+  <text x="1540" y="355" font-family="Arial, sans-serif" font-size="11" text-anchor="end" fill="#9B59B6">From ESP32 GPIO16</text>
+
+  <!-- C4 - Decoupling cap 100nF -->
+  <text x="1710" y="455" font-family="Arial, sans-serif" font-size="10" fill="#000">C4 100nF</text>
+  <line x1="1710" y1="465" x2="1710" y2="310" stroke="#F39C12" stroke-width="1.5"/>
+  <circle cx="1710" cy="310" r="3" fill="#000"/>
+  <line x1="1710" y1="465" x2="1710" y2="485" stroke="#000" stroke-width="1.5"/>
+  <line x1="1705" y1="485" x2="1715" y2="485" stroke="#000" stroke-width="2"/>
+  <line x1="1705" y1="490" x2="1715" y2="490" stroke="#000" stroke-width="2"/>
+  <line x1="1710" y1="490" x2="1710" y2="510" stroke="#000" stroke-width="1.5"/>
+  <line x1="1705" y1="510" x2="1715" y2="510" stroke="#000" stroke-width="2"/>
+  <line x1="1707" y1="513" x2="1713" y2="513" stroke="#000" stroke-width="2"/>
+  <line x1="1709" y1="516" x2="1711" y2="516" stroke="#000" stroke-width="2"/>
+
+  <!-- ESP32-S3 MAIN CONTROLLER -->
+  <text x="1550" y="640" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#000">MAIN CONTROLLER</text>
+  <rect x="1540" y="650" width="380" height="630" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- ESP32-S3 representation -->
+  <rect x="1600" y="720" width="280" height="500" fill="#9B59B6" stroke="#8E44AD" stroke-width="4" rx="10"/>
+  <text x="1740" y="770" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#FFF">
+    ESP32-S3
+  </text>
+  <text x="1740" y="795" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#ECF0F1">
+    Adafruit Feather
+  </text>
+  <text x="1740" y="815" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ECF0F1">
+    with STEMMA QT
+  </text>
+
+  <!-- STEMMA QT connector on board -->
+  <rect x="1690" y="840" width="50" height="20" fill="#000" stroke="#FFF" stroke-width="2" rx="3"/>
+  <text x="1715" y="855" font-family="Arial, sans-serif" font-size="8" font-weight="bold" text-anchor="middle" fill="#FFF">STEMMA</text>
+
+  <!-- Arrow to sensor -->
+  <line x1="1715" y1="840" x2="1715" y2="820" stroke="#4ECDC4" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="1715" y1="820" x2="1100" y2="820" stroke="#4ECDC4" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="1100" y1="820" x2="1100" y2="360" stroke="#4ECDC4" stroke-width="2" stroke-dasharray="3,3"/>
+  <line x1="1100" y1="360" x2="1040" y2="360" stroke="#4ECDC4" stroke-width="2" stroke-dasharray="3,3"/>
+  <text x="1250" y="815" font-family="Arial, sans-serif" font-size="9" fill="#4ECDC4">STEMMA QT Cable to VL53L1X</text>
+
+  <!-- Pin assignments list -->
+  <text x="1620" y="900" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFF">Pin Assignments:</text>
+
+  <text x="1630" y="930" font-family="monospace" font-size="10" fill="#FFF">GPIO17 (A2) - DAC1 (CV Out)</text>
+  <text x="1630" y="950" font-family="monospace" font-size="10" fill="#FFF">GPIO15 - Digital In (Gate)</text>
+  <text x="1630" y="970" font-family="monospace" font-size="10" fill="#FFF">GPIO16 - NeoPixel Data</text>
+  <text x="1630" y="990" font-family="monospace" font-size="10" fill="#FFF">SDA (GPIO3) - I2C via STEMMA</text>
+  <text x="1630" y="1010" font-family="monospace" font-size="10" fill="#FFF">SCL (GPIO4) - I2C via STEMMA</text>
+  <text x="1630" y="1030" font-family="monospace" font-size="10" fill="#FFF">5V Pin - +5V Power In</text>
+  <text x="1630" y="1050" font-family="monospace" font-size="10" fill="#FFF">GND - Ground</text>
+
+  <!-- Functionality -->
+  <text x="1620" y="1090" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFF">Functionality:</text>
+  <text x="1630" y="1120" font-family="Arial, sans-serif" font-size="10" fill="#ECF0F1">• Reads VL53L1X via STEMMA QT I2C</text>
+  <text x="1630" y="1140" font-family="Arial, sans-serif" font-size="10" fill="#ECF0F1">• Triggers on gate rising edge</text>
+  <text x="1630" y="1160" font-family="Arial, sans-serif" font-size="10" fill="#ECF0F1">• Outputs distance as CV (±10V)</text>
+  <text x="1630" y="1180" font-family="Arial, sans-serif" font-size="10" fill="#ECF0F1">• NeoPixel: Green→Blue gradient</text>
+  <text x="1630" y="1200" font-family="Arial, sans-serif" font-size="10" fill="#ECF0F1">• Flash red on gate trigger</text>
+
+  <!-- DESIGN NOTES -->
+  <rect x="80" y="1120" width="1400" height="400" fill="#FFFACD" stroke="#F39C12" stroke-width="3"/>
+  <text x="780" y="1160" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000">
+    DESIGN NOTES AND SPECIFICATIONS
+  </text>
+
+  <text x="100" y="1200" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">Power Supply:</text>
+  <text x="120" y="1220" font-family="Arial, sans-serif" font-size="10" fill="#000">• Eurorack +12V → LM7805 → +5V for ESP32-S3, VL53L1X, and NeoPixel</text>
+  <text x="120" y="1240" font-family="Arial, sans-serif" font-size="10" fill="#000">• C1, C2 (100µF) required for LM7805 stability</text>
+  <text x="120" y="1260" font-family="Arial, sans-serif" font-size="10" fill="#000">• Add 100nF ceramic decoupling caps near all IC power pins</text>
+
+  <text x="100" y="1290" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">STEMMA QT Connection:</text>
+  <text x="120" y="1310" font-family="Arial, sans-serif" font-size="10" fill="#000">• Use JST SH 4-wire cable (included with most STEMMA QT sensors)</text>
+  <text x="120" y="1330" font-family="Arial, sans-serif" font-size="10" fill="#000">• No external pull-ups needed (included on both breakouts)</text>
+  <text x="120" y="1350" font-family="Arial, sans-serif" font-size="10" fill="#000">• Pinout: Black=GND, Red=3.3V/5V, Blue=SDA, Yellow=SCL</text>
+
+  <text x="100" y="1380" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">CV Output:</text>
+  <text x="120" y="1400" font-family="Arial, sans-serif" font-size="10" fill="#000">• ESP32-S3 DAC1 (GPIO17) outputs 0-3.3V</text>
+  <text x="120" y="1420" font-family="Arial, sans-serif" font-size="10" fill="#000">• Op-amp U3A amplifies with gain ≈6x and adds offset for ±10V range</text>
+  <text x="120" y="1440" font-family="Arial, sans-serif" font-size="10" fill="#000">• R5/R6 voltage divider creates 2.5V reference on non-inverting input</text>
+  <text x="120" y="1460" font-family="Arial, sans-serif" font-size="10" fill="#000">• May require calibration: adjust R4 value or use 10kΩ trimmer</text>
+
+  <text x="800" y="1200" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">Gate Input:</text>
+  <text x="820" y="1220" font-family="Arial, sans-serif" font-size="10" fill="#000">• 5V Eurorack gate divided by R7/R8 to 2.5V</text>
+  <text x="820" y="1240" font-family="Arial, sans-serif" font-size="10" fill="#000">• R9 (1kΩ) provides series protection</text>
+  <text x="820" y="1260" font-family="Arial, sans-serif" font-size="10" fill="#000">• D1 (3.3V Zener) optional for extra GPIO protection</text>
+
+  <text x="800" y="1290" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">Software:</text>
+  <text x="820" y="1310" font-family="Arial, sans-serif" font-size="10" fill="#000">• Use CircuitPython or Arduino IDE</text>
+  <text x="820" y="1330" font-family="Arial, sans-serif" font-size="10" fill="#000">• Libraries: adafruit_vl53l1x, neopixel</text>
+  <text x="820" y="1350" font-family="Arial, sans-serif" font-size="10" fill="#000">• Trigger on GPIO15 rising edge</text>
+  <text x="820" y="1370" font-family="Arial, sans-serif" font-size="10" fill="#000">• Map distance (0-4000mm) to DAC (0-255)</text>
+
+  <text x="800" y="1400" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#000">Component Substitutions:</text>
+  <text x="820" y="1420" font-family="Arial, sans-serif" font-size="10" fill="#000">• TL072 → TL082, LM358, or OPA2134</text>
+  <text x="820" y="1440" font-family="Arial, sans-serif" font-size="10" fill="#000">• Any WS2812B NeoPixel compatible</text>
+  <text x="820" y="1460" font-family="Arial, sans-serif" font-size="10" fill="#000">• VL53L1X with STEMMA QT connector required</text>
+
+  <text x="100" y="1495" font-family="Arial, sans-serif" font-size="11" fill="#E74C3C" font-weight="bold">⚠ SAFETY: Check Eurorack power polarity! Red stripe = -12V. ESP32-S3 is 3.3V logic - never exceed 3.3V on GPIO pins!</text>
+</svg>

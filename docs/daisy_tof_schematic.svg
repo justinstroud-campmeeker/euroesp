@@ -1,0 +1,449 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+  <!-- Title -->
+  <text x="800" y="30" font-size="24" font-weight="bold" text-anchor="middle" fill="#000">Daisy Seed TOF Distance to CV Module - Complete Schematic</text>
+  <text x="800" y="55" font-size="14" text-anchor="middle" fill="#666">VL53L1X Time-of-Flight Sensor with Gate Trigger and CV Output</text>
+
+  <!-- Power Supply Section -->
+  <g id="power_supply">
+    <text x="150" y="120" font-size="16" font-weight="bold" fill="#000">Power Supply</text>
+
+    <!-- Eurorack Power Connector J1 -->
+    <rect x="100" y="140" width="80" height="180" fill="#fff" stroke="#000" stroke-width="2"/>
+    <text x="140" y="160" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">J1</text>
+    <text x="140" y="175" font-size="10" text-anchor="middle" fill="#000">Eurorack</text>
+    <text x="140" y="188" font-size="10" text-anchor="middle" fill="#000">10-pin</text>
+
+    <!-- Pin labels -->
+    <circle cx="120" cy="210" r="4" fill="#ff0000"/>
+    <text x="135" y="214" font-size="10" fill="#000">-12V</text>
+    <circle cx="120" cy="235" r="4" fill="#000"/>
+    <text x="135" y="239" font-size="10" fill="#000">GND</text>
+    <circle cx="120" cy="260" r="4" fill="#000"/>
+    <text x="135" y="264" font-size="10" fill="#000">GND</text>
+    <circle cx="120" cy="285" r="4" fill="#0066ff"/>
+    <text x="135" y="289" font-size="10" fill="#000">+12V</text>
+
+    <!-- +12V line to LM7805 -->
+    <line x1="120" y1="285" x2="230" y2="285" stroke="#0066ff" stroke-width="2"/>
+    <text x="175" y="280" font-size="9" fill="#0066ff">+12V</text>
+
+    <!-- GND line -->
+    <line x1="120" y1="235" x2="230" y2="235" stroke="#000" stroke-width="2"/>
+    <line x1="230" y1="235" x2="230" y2="450" stroke="#000" stroke-width="2"/>
+    <text x="190" y="230" font-size="9" fill="#000">GND</text>
+
+    <!-- LM7805 Voltage Regulator -->
+    <g id="u1_7805">
+      <rect x="230" y="240" width="100" height="80" fill="#f0f0f0" stroke="#000" stroke-width="2"/>
+      <text x="280" y="265" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">U1</text>
+      <text x="280" y="280" font-size="11" text-anchor="middle" fill="#000">LM7805</text>
+      <text x="280" y="295" font-size="9" text-anchor="middle" fill="#666">+5V Reg</text>
+
+      <!-- Pins -->
+      <line x1="230" y1="260" x2="210" y2="260" stroke="#000" stroke-width="2"/>
+      <text x="215" y="255" font-size="8" fill="#000">IN</text>
+      <line x1="330" y1="260" x2="350" y2="260" stroke="#000" stroke-width="2"/>
+      <text x="335" y="255" font-size="8" fill="#000">OUT</text>
+      <line x1="280" y1="320" x2="280" y2="340" stroke="#000" stroke-width="2"/>
+      <text x="285" y="335" font-size="8" fill="#000">GND</text>
+    </g>
+
+    <!-- Input connection -->
+    <line x1="210" y1="260" x2="210" y2="285" stroke="#0066ff" stroke-width="2"/>
+    <line x1="210" y1="285" x2="230" y2="285" stroke="#0066ff" stroke-width="2"/>
+
+    <!-- C1: Input capacitor (100nF) -->
+    <g id="c1">
+      <line x1="200" y1="260" x2="200" y2="290" stroke="#000" stroke-width="2"/>
+      <line x1="195" y1="290" x2="205" y2="290" stroke="#000" stroke-width="2"/>
+      <line x1="195" y1="295" x2="205" y2="295" stroke="#000" stroke-width="2"/>
+      <line x1="200" y1="295" x2="200" y2="340" stroke="#000" stroke-width="2"/>
+      <text x="185" y="320" font-size="9" text-anchor="end" fill="#000">C1</text>
+      <text x="185" y="330" font-size="8" text-anchor="end" fill="#000">100nF</text>
+    </g>
+
+    <!-- C2: Input electrolytic (10µF) -->
+    <g id="c2">
+      <line x1="215" y1="285" x2="215" y2="305" stroke="#000" stroke-width="2"/>
+      <rect x="210" y="305" width="10" height="20" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="212" y1="302" x2="218" y2="302" stroke="#000" stroke-width="1"/>
+      <line x1="215" y1="299" x2="215" y2="305" stroke="#000" stroke-width="1"/>
+      <line x1="215" y1="325" x2="215" y2="340" stroke="#000" stroke-width="2"/>
+      <text x="225" y="320" font-size="9" fill="#000">C2</text>
+      <text x="225" y="330" font-size="8" fill="#000">10µF</text>
+    </g>
+
+    <!-- GND connections -->
+    <line x1="200" y1="340" x2="280" y2="340" stroke="#000" stroke-width="2"/>
+    <line x1="215" y1="340" x2="215" y2="340" stroke="#000" stroke-width="2"/>
+
+    <!-- +5V output line -->
+    <line x1="350" y1="260" x2="450" y2="260" stroke="#ff8800" stroke-width="2"/>
+    <text x="400" y="255" font-size="9" fill="#ff8800">+5V</text>
+
+    <!-- C3: Output electrolytic (10µF) -->
+    <g id="c3">
+      <line x1="360" y1="260" x2="360" y2="305" stroke="#000" stroke-width="2"/>
+      <rect x="355" y="305" width="10" height="20" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="357" y1="302" x2="363" y2="302" stroke="#000" stroke-width="1"/>
+      <line x1="360" y1="299" x2="360" y2="305" stroke="#000" stroke-width="1"/>
+      <line x1="360" y1="325" x2="360" y2="340" stroke="#000" stroke-width="2"/>
+      <text x="370" y="320" font-size="9" fill="#000">C3</text>
+      <text x="370" y="330" font-size="8" fill="#000">10µF</text>
+    </g>
+  </g>
+
+  <!-- Daisy Seed Section -->
+  <g id="daisy_seed">
+    <text x="700" y="120" font-size="16" font-weight="bold" fill="#000">Microcontroller</text>
+
+    <!-- Daisy Seed IC representation -->
+    <rect x="600" y="140" width="200" height="400" fill="#f8f8f8" stroke="#000" stroke-width="3"/>
+    <text x="700" y="170" font-size="14" font-weight="bold" text-anchor="middle" fill="#000">U2</text>
+    <text x="700" y="190" font-size="13" text-anchor="middle" fill="#000">Daisy Seed</text>
+    <text x="700" y="208" font-size="10" text-anchor="middle" fill="#666">STM32H750</text>
+
+    <!-- Left side pins -->
+    <line x1="600" y1="230" x2="570" y2="230" stroke="#000" stroke-width="2"/>
+    <text x="590" y="234" font-size="9" text-anchor="end" fill="#000">3V3_A</text>
+
+    <line x1="600" y1="255" x2="570" y2="255" stroke="#000" stroke-width="2"/>
+    <text x="590" y="259" font-size="9" text-anchor="end" fill="#000">VIN (+5V)</text>
+
+    <line x1="600" y1="280" x2="570" y2="280" stroke="#000" stroke-width="2"/>
+    <text x="590" y="284" font-size="9" text-anchor="end" fill="#000">AGND</text>
+
+    <line x1="600" y1="305" x2="570" y2="305" stroke="#000" stroke-width="2"/>
+    <text x="590" y="309" font-size="9" text-anchor="end" fill="#000">DGND</text>
+
+    <line x1="600" y1="350" x2="570" y2="350" stroke="#000" stroke-width="2"/>
+    <text x="590" y="354" font-size="9" text-anchor="end" fill="#000">D11 (SCL)</text>
+
+    <line x1="600" y1="375" x2="570" y2="375" stroke="#000" stroke-width="2"/>
+    <text x="590" y="379" font-size="9" text-anchor="end" fill="#000">D12 (SDA)</text>
+
+    <line x1="600" y1="420" x2="570" y2="420" stroke="#000" stroke-width="2"/>
+    <text x="590" y="424" font-size="9" text-anchor="end" fill="#000">D27 (Gate)</text>
+
+    <!-- Right side pins -->
+    <line x1="800" y1="230" x2="830" y2="230" stroke="#000" stroke-width="2"/>
+    <text x="810" y="234" font-size="9" fill="#000">D22 (DAC1)</text>
+
+    <line x1="800" y1="280" x2="830" y2="280" stroke="#000" stroke-width="2"/>
+    <text x="810" y="284" font-size="9" fill="#000">D15 (NeoPixel)</text>
+
+    <!-- Power connections to Daisy -->
+    <line x1="450" y1="260" x2="570" y2="260" stroke="#ff8800" stroke-width="2"/>
+    <line x1="570" y1="260" x2="570" y2="255" stroke="#ff8800" stroke-width="2"/>
+
+    <!-- GND connections -->
+    <line x1="280" y1="340" x2="570" y2="340" stroke="#000" stroke-width="2"/>
+    <line x1="570" y1="340" x2="570" y2="280" stroke="#000" stroke-width="2"/>
+    <line x1="570" y1="305" x2="570" y2="305" stroke="#000" stroke-width="2"/>
+  </g>
+
+  <!-- VL53L1X TOF Sensor -->
+  <g id="tof_sensor">
+    <text x="400" y="580" font-size="16" font-weight="bold" fill="#000">TOF Sensor</text>
+
+    <rect x="320" y="600" width="160" height="120" fill="#e8f5e9" stroke="#000" stroke-width="2"/>
+    <text x="400" y="625" font-size="12" font-weight="bold" text-anchor="middle" fill="#000">U3</text>
+    <text x="400" y="642" font-size="11" text-anchor="middle" fill="#000">VL53L1X</text>
+    <text x="400" y="657" font-size="9" text-anchor="middle" fill="#666">TOF Sensor</text>
+
+    <!-- Pins -->
+    <line x1="320" y1="630" x2="290" y2="630" stroke="#000" stroke-width="2"/>
+    <text x="315" y="634" font-size="9" text-anchor="end" fill="#000">VIN</text>
+
+    <line x1="320" y1="655" x2="290" y2="655" stroke="#000" stroke-width="2"/>
+    <text x="315" y="659" font-size="9" text-anchor="end" fill="#000">GND</text>
+
+    <line x1="320" y1="680" x2="290" y2="680" stroke="#000" stroke-width="2"/>
+    <text x="315" y="684" font-size="9" text-anchor="end" fill="#000">SCL</text>
+
+    <line x1="320" y1="705" x2="290" y2="705" stroke="#000" stroke-width="2"/>
+    <text x="315" y="709" font-size="9" text-anchor="end" fill="#000">SDA</text>
+
+    <!-- Power connections -->
+    <line x1="290" y1="630" x2="570" y2="630" stroke="#ff8800" stroke-width="2"/>
+    <line x1="570" y1="630" x2="570" y2="230" stroke="#ff8800" stroke-width="2"/>
+    <text x="430" y="625" font-size="9" fill="#ff8800">3V3_A</text>
+
+    <line x1="290" y1="655" x2="290" y2="750" stroke="#000" stroke-width="2"/>
+    <line x1="290" y1="750" x2="570" y2="750" stroke="#000" stroke-width="2"/>
+    <line x1="570" y1="750" x2="570" y2="340" stroke="#000" stroke-width="2"/>
+
+    <!-- I2C connections -->
+    <line x1="290" y1="680" x2="240" y2="680" stroke="#ffeb3b" stroke-width="2"/>
+    <line x1="240" y1="680" x2="240" y2="350" stroke="#ffeb3b" stroke-width="2"/>
+    <line x1="240" y1="350" x2="570" y2="350" stroke="#ffeb3b" stroke-width="2"/>
+    <text x="260" y="675" font-size="9" fill="#666">SCL</text>
+
+    <line x1="290" y1="705" x2="250" y2="705" stroke="#9c27b0" stroke-width="2"/>
+    <line x1="250" y1="705" x2="250" y2="375" stroke="#9c27b0" stroke-width="2"/>
+    <line x1="250" y1="375" x2="570" y2="375" stroke="#9c27b0" stroke-width="2"/>
+    <text x="270" y="700" font-size="9" fill="#666">SDA</text>
+
+    <!-- I2C Pull-up resistors -->
+    <g id="r1_pullup">
+      <line x1="260" y1="630" x2="260" y2="650" stroke="#000" stroke-width="1"/>
+      <rect x="256" y="650" width="8" height="20" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="260" y1="670" x2="260" y2="680" stroke="#000" stroke-width="1"/>
+      <text x="270" y="665" font-size="8" fill="#000">R1 4.7kΩ</text>
+    </g>
+
+    <g id="r2_pullup">
+      <line x1="275" y1="630" x2="275" y2="650" stroke="#000" stroke-width="1"/>
+      <rect x="271" y="650" width="8" height="20" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="275" y1="670" x2="275" y2="705" stroke="#000" stroke-width="1"/>
+      <text x="285" y="665" font-size="8" fill="#000">R2 4.7kΩ</text>
+    </g>
+  </g>
+
+  <!-- CV Output Circuit -->
+  <g id="cv_output">
+    <text x="1100" y="120" font-size="16" font-weight="bold" fill="#000">CV Output</text>
+
+    <!-- R3: Input resistor (10kΩ) -->
+    <g id="r3">
+      <line x1="830" y1="230" x2="900" y2="230" stroke="#000" stroke-width="1"/>
+      <rect x="900" y="226" width="40" height="8" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="940" y1="230" x2="1000" y2="230" stroke="#000" stroke-width="1"/>
+      <text x="920" y="222" font-size="9" text-anchor="middle" fill="#000">R3 10kΩ</text>
+    </g>
+
+    <!-- TL072 Op-Amp (using one half) -->
+    <g id="u4_opamp">
+      <!-- Triangle for op-amp -->
+      <polygon points="1000,200 1000,280 1100,240" fill="#fff" stroke="#000" stroke-width="2"/>
+      <text x="1040" y="235" font-size="10" text-anchor="middle" fill="#000">U4A</text>
+      <text x="1040" y="248" font-size="9" text-anchor="middle" fill="#666">TL072</text>
+
+      <!-- Inverting input -->
+      <line x1="1000" y1="230" x2="990" y2="230" stroke="#000" stroke-width="2"/>
+      <text x="985" y="234" font-size="12" text-anchor="end" fill="#000">-</text>
+
+      <!-- Non-inverting input -->
+      <line x1="1000" y1="250" x2="990" y2="250" stroke="#000" stroke-width="2"/>
+      <text x="985" y="254" font-size="12" text-anchor="end" fill="#000">+</text>
+
+      <!-- Output -->
+      <line x1="1100" y1="240" x2="1150" y2="240" stroke="#000" stroke-width="2"/>
+
+      <!-- Power pins (shown separately) -->
+      <line x1="1040" y1="200" x2="1040" y2="180" stroke="#000" stroke-width="1"/>
+      <text x="1045" y="190" font-size="8" fill="#000">V+</text>
+      <line x1="1040" y1="280" x2="1040" y2="300" stroke="#000" stroke-width="1"/>
+      <text x="1045" y="295" font-size="8" fill="#000">V-</text>
+    </g>
+
+    <!-- R4: Feedback resistor (56kΩ) -->
+    <g id="r4">
+      <line x1="1000" y1="190" x2="1000" y2="230" stroke="#000" stroke-width="1"/>
+      <rect x="1080" y="186" width="8" height="40" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="1084" y1="190" x2="1084" y2="226" stroke="#000" stroke-width="1"/>
+      <line x1="1084" y1="226" x2="1100" y2="240" stroke="#000" stroke-width="1"/>
+      <text x="1095" y="210" font-size="9" fill="#000">R4</text>
+      <text x="1095" y="220" font-size="8" fill="#000">56kΩ</text>
+    </g>
+
+    <!-- Voltage divider for offset (R5/R6) -->
+    <g id="voltage_divider">
+      <!-- R5: 10kΩ to +12V -->
+      <line x1="970" y1="180" x2="970" y2="200" stroke="#000" stroke-width="1"/>
+      <rect x="966" y="200" width="8" height="30" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="970" y1="230" x2="970" y2="250" stroke="#000" stroke-width="1"/>
+      <line x1="970" y1="250" x2="990" y2="250" stroke="#000" stroke-width="1"/>
+      <text x="955" y="220" font-size="9" text-anchor="end" fill="#000">R5</text>
+      <text x="955" y="230" font-size="8" text-anchor="end" fill="#000">10kΩ</text>
+
+      <!-- R6: 10kΩ to -12V -->
+      <line x1="970" y1="250" x2="970" y2="270" stroke="#000" stroke-width="1"/>
+      <rect x="966" y="270" width="8" height="30" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="970" y1="300" x2="970" y2="320" stroke="#000" stroke-width="1"/>
+      <text x="955" y="290" font-size="9" text-anchor="end" fill="#000">R6</text>
+      <text x="955" y="300" font-size="8" text-anchor="end" fill="#000">10kΩ</text>
+    </g>
+
+    <!-- Power connections for op-amp -->
+    <line x1="120" y1="285" x2="120" y2="360" stroke="#0066ff" stroke-width="2"/>
+    <line x1="120" y1="360" x2="970" y2="360" stroke="#0066ff" stroke-width="2"/>
+    <line x1="970" y1="360" x2="970" y2="180" stroke="#0066ff" stroke-width="2"/>
+    <line x1="970" y1="180" x2="1040" y2="180" stroke="#0066ff" stroke-width="2"/>
+    <text x="500" y="355" font-size="9" fill="#0066ff">+12V</text>
+
+    <line x1="120" y1="210" x2="120" y2="380" stroke="#ff0000" stroke-width="2"/>
+    <line x1="120" y1="380" x2="970" y2="380" stroke="#ff0000" stroke-width="2"/>
+    <line x1="970" y1="380" x2="970" y2="320" stroke="#ff0000" stroke-width="2"/>
+    <line x1="1040" y1="300" x2="1040" y2="380" stroke="#ff0000" stroke-width="2"/>
+    <text x="500" y="375" font-size="9" fill="#ff0000">-12V</text>
+
+    <!-- CV Output Jack J2 -->
+    <circle cx="1220" cy="240" r="30" fill="#fff" stroke="#000" stroke-width="2"/>
+    <circle cx="1220" cy="240" r="8" fill="#000"/>
+    <text x="1220" y="290" font-size="11" text-anchor="middle" fill="#000">J2: CV Out</text>
+
+    <line x1="1150" y1="240" x2="1190" y2="240" stroke="#000" stroke-width="2"/>
+    <text x="1170" y="235" font-size="9" fill="#000">Tip</text>
+
+    <!-- Jack sleeve to GND -->
+    <line x1="1220" y1="270" x2="1220" y2="450" stroke="#000" stroke-width="2"/>
+    <text x="1225" y="360" font-size="9" fill="#000">Sleeve</text>
+  </g>
+
+  <!-- Gate Input Circuit -->
+  <g id="gate_input">
+    <text x="700" y="700" font-size="16" font-weight="bold" fill="#000">Gate Input</text>
+
+    <!-- Gate Input Jack J3 -->
+    <circle cx="900" cy="780" r="30" fill="#fff" stroke="#000" stroke-width="2"/>
+    <circle cx="900" cy="780" r="8" fill="#000"/>
+    <text x="900" y="830" font-size="11" text-anchor="middle" fill="#000">J3: Gate In</text>
+
+    <line x1="930" y1="780" x2="980" y2="780" stroke="#000" stroke-width="2"/>
+    <text x="955" y="775" font-size="9" fill="#000">Tip</text>
+
+    <!-- R7: Voltage divider (10kΩ) -->
+    <g id="r7">
+      <line x1="980" y1="780" x2="1000" y2="780" stroke="#000" stroke-width="1"/>
+      <rect x="1000" y="776" width="40" height="8" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="1040" y1="780" x2="1060" y2="780" stroke="#000" stroke-width="1"/>
+      <text x="1020" y="772" font-size="9" text-anchor="middle" fill="#000">R7 10kΩ</text>
+    </g>
+
+    <!-- R8: To GND (10kΩ) -->
+    <g id="r8">
+      <line x1="1060" y1="780" x2="1060" y2="800" stroke="#000" stroke-width="1"/>
+      <rect x="1056" y="800" width="8" height="30" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="1060" y1="830" x2="1060" y2="850" stroke="#000" stroke-width="1"/>
+      <text x="1070" y="820" font-size="9" fill="#000">R8</text>
+      <text x="1070" y="830" font-size="8" fill="#000">10kΩ</text>
+    </g>
+
+    <!-- R9: Series protection (1kΩ) -->
+    <g id="r9">
+      <line x1="1060" y1="780" x2="1080" y2="780" stroke="#000" stroke-width="1"/>
+      <rect x="1080" y="776" width="40" height="8" fill="none" stroke="#000" stroke-width="1"/>
+      <line x1="1120" y1="780" x2="1180" y2="780" stroke="#000" stroke-width="1"/>
+      <text x="1100" y="772" font-size="9" text-anchor="middle" fill="#000">R9 1kΩ</text>
+    </g>
+
+    <!-- Connection to Daisy D27 -->
+    <line x1="1180" y1="780" x2="1180" y2="420" stroke="#ff6600" stroke-width="2"/>
+    <line x1="1180" y1="420" x2="570" y2="420" stroke="#ff6600" stroke-width="2"/>
+    <text x="850" y="775" font-size="9" fill="#ff6600">To D27</text>
+
+    <!-- Jack sleeve to GND -->
+    <line x1="900" y1="810" x2="900" y2="850" stroke="#000" stroke-width="2"/>
+    <line x1="900" y1="850" x2="1060" y2="850" stroke="#000" stroke-width="2"/>
+
+    <!-- Optional Zener diode D1 (3.3V) -->
+    <g id="d1">
+      <line x1="1140" y1="780" x2="1140" y2="800" stroke="#000" stroke-width="1"/>
+      <!-- Diode symbol -->
+      <polygon points="1135,800 1145,800 1140,810" fill="#000"/>
+      <line x1="1135" y1="810" x2="1145" y2="810" stroke="#000" stroke-width="2"/>
+      <line x1="1140" y1="810" x2="1140" y2="850" stroke="#000" stroke-width="1"/>
+      <text x="1150" y="810" font-size="8" fill="#000">D1 3.3V</text>
+      <text x="1150" y="820" font-size="7" fill="#666">(optional)</text>
+    </g>
+  </g>
+
+  <!-- NeoPixel LED Circuit -->
+  <g id="neopixel">
+    <text x="1100" y="480" font-size="16" font-weight="bold" fill="#000">Status LED</text>
+
+    <!-- NeoPixel LED -->
+    <rect x="1050" y="510" width="100" height="80" fill="#fff" stroke="#000" stroke-width="2"/>
+    <circle cx="1100" cy="550" r="25" fill="#ffeb3b"/>
+    <text x="1100" y="510" font-size="11" font-weight="bold" text-anchor="middle" fill="#000">LED1</text>
+    <text x="1100" y="605" font-size="10" text-anchor="middle" fill="#000">WS2812B</text>
+
+    <!-- Pins -->
+    <line x1="1065" y1="590" x2="1065" y2="610" stroke="#000" stroke-width="2"/>
+    <text x="1065" y="625" font-size="9" text-anchor="middle" fill="#000">VCC</text>
+
+    <line x1="1100" y1="590" x2="1100" y2="610" stroke="#000" stroke-width="2"/>
+    <text x="1100" y="625" font-size="9" text-anchor="middle" fill="#000">DIN</text>
+
+    <line x1="1135" y1="590" x2="1135" y2="610" stroke="#000" stroke-width="2"/>
+    <text x="1135" y="625" font-size="9" text-anchor="middle" fill="#000">GND</text>
+
+    <!-- Power connections -->
+    <line x1="1065" y1="610" x2="1065" y2="640" stroke="#ff8800" stroke-width="2"/>
+    <line x1="1065" y1="640" x2="450" y2="640" stroke="#ff8800" stroke-width="2"/>
+    <line x1="450" y1="640" x2="450" y2="260" stroke="#ff8800" stroke-width="2"/>
+    <text x="750" y="635" font-size="9" fill="#ff8800">+5V</text>
+
+    <!-- Data connection to Daisy D15 -->
+    <line x1="1100" y1="610" x2="1100" y2="660" stroke="#9c27b0" stroke-width="2"/>
+    <line x1="1100" y1="660" x2="830" y2="660" stroke="#9c27b0" stroke-width="2"/>
+    <line x1="830" y1="660" x2="830" y2="280" stroke="#9c27b0" stroke-width="2"/>
+    <text x="950" y="655" font-size="9" fill="#9c27b0">From D15</text>
+
+    <!-- GND connection -->
+    <line x1="1135" y1="610" x2="1135" y2="750" stroke="#000" stroke-width="2"/>
+    <line x1="1135" y1="750" x2="570" y2="750" stroke="#000" stroke-width="2"/>
+
+    <!-- C4: Decoupling capacitor (100nF) -->
+    <g id="c4">
+      <line x1="1080" y1="640" x2="1080" y2="660" stroke="#000" stroke-width="1"/>
+      <line x1="1075" y1="660" x2="1085" y2="660" stroke="#000" stroke-width="2"/>
+      <line x1="1075" y1="665" x2="1085" y2="665" stroke="#000" stroke-width="2"/>
+      <line x1="1080" y1="665" x2="1080" y2="750" stroke="#000" stroke-width="1"/>
+      <text x="1090" y="655" font-size="8" fill="#000">C4</text>
+      <text x="1090" y="665" font-size="7" fill="#000">100nF</text>
+    </g>
+  </g>
+
+  <!-- GND reference symbol -->
+  <g id="gnd_symbol">
+    <line x1="230" y1="450" x2="230" y2="470" stroke="#000" stroke-width="2"/>
+    <line x1="210" y1="470" x2="250" y2="470" stroke="#000" stroke-width="3"/>
+    <line x1="220" y1="475" x2="240" y2="475" stroke="#000" stroke-width="2"/>
+    <line x1="225" y1="479" x2="235" y2="479" stroke="#000" stroke-width="2"/>
+    <text x="260" y="473" font-size="11" fill="#000">GND</text>
+
+    <line x1="1220" y1="450" x2="1220" y2="470" stroke="#000" stroke-width="2"/>
+    <line x1="1200" y1="470" x2="1240" y2="470" stroke="#000" stroke-width="3"/>
+    <line x1="1210" y1="475" x2="1230" y2="475" stroke="#000" stroke-width="2"/>
+    <line x1="1215" y1="479" x2="1225" y2="479" stroke="#000" stroke-width="2"/>
+  </g>
+
+  <!-- Design Notes -->
+  <g id="notes">
+    <rect x="100" y="900" width="1400" height="260" fill="#f9f9f9" stroke="#333" stroke-width="2"/>
+    <text x="110" y="925" font-size="14" font-weight="bold" fill="#000">Design Notes:</text>
+
+    <text x="120" y="950" font-size="11" fill="#000">1. Power Supply:</text>
+    <text x="140" y="968" font-size="10" fill="#333">• Eurorack +12V regulated to +5V for Daisy Seed VIN</text>
+    <text x="140" y="983" font-size="10" fill="#333">• Daisy generates its own 3.3V internally for digital logic</text>
+    <text x="140" y="998" font-size="10" fill="#333">• VL53L1X powered from Daisy 3V3_A (analog 3.3V rail)</text>
+
+    <text x="120" y="1020" font-size="11" fill="#000">2. Daisy Seed Specifications:</text>
+    <text x="140" y="1038" font-size="10" fill="#333">• STM32H750 ARM Cortex-M7 @ 480MHz</text>
+    <text x="140" y="1053" font-size="10" fill="#333">• 12-bit DAC on D22 (0-3.3V output)</text>
+    <text x="140" y="1068" font-size="10" fill="#333">• I2C on D11 (SCL) and D12 (SDA) with internal pull-ups</text>
+    <text x="140" y="1083" font-size="10" fill="#333">• D15 for NeoPixel (any GPIO works), D27 for gate input (3.3V tolerant)</text>
+
+    <text x="800" y="950" font-size="11" fill="#000">3. CV Output:</text>
+    <text x="820" y="968" font-size="10" fill="#333">• Daisy DAC: 0-3.3V (12-bit = 4096 steps)</text>
+    <text x="820" y="983" font-size="10" fill="#333">• Op-amp gain: ~6x with offset for -10V to +10V range</text>
+    <text x="820" y="998" font-size="10" fill="#333">• Resolution: ~4.9mV per step, ~12.2µV per mm (4000mm range)</text>
+
+    <text x="800" y="1020" font-size="11" fill="#000">4. Gate Input:</text>
+    <text x="820" y="1038" font-size="10" fill="#333">• Voltage divider reduces 5V Eurorack gate to 2.5V</text>
+    <text x="820" y="1053" font-size="10" fill="#333">• Series resistor (R9) limits current</text>
+    <text x="820" y="1068" font-size="10" fill="#333">• Optional 3.3V Zener diode for extra protection</text>
+
+    <text x="800" y="1090" font-size="11" fill="#000">5. I2C Communication:</text>
+    <text x="820" y="1108" font-size="10" fill="#333">• VL53L1X address: 0x29 (default)</text>
+    <text x="820" y="1123" font-size="10" fill="#333">• 4.7kΩ pull-ups to 3.3V (external recommended)</text>
+    <text x="820" y="1138" font-size="10" fill="#333">• 400kHz fast I2C mode supported</text>
+
+    <text x="120" y="1105" font-size="11" fill="#000">6. Component Values:</text>
+    <text x="140" y="1123" font-size="10" fill="#333">• All resistors: 1/4W metal film, 1% tolerance recommended</text>
+    <text x="140" y="1138" font-size="10" fill="#333">• Electrolytic caps: 25V minimum rating</text>
+    <text x="140" y="1153" font-size="10" fill="#333">• Ceramic caps: 50V MLCC (X7R dielectric)</text>
+  </g>
+</svg>
